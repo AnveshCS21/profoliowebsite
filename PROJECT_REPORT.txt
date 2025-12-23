@@ -1,0 +1,320 @@
+================================================================================
+                    PORTFOLIO WEBSITE - PROJECT REPORT
+================================================================================
+Project Name: Full-Stack Portfolio Website
+Developer: ANVESH BAJJURI
+Date: December 23, 2025
+Technology Stack: React (Frontend) + FastAPI (Backend) + MongoDB + PostgreSQL
+================================================================================
+
+EXECUTIVE SUMMARY
+-----------------
+This is a full-stack portfolio website designed to showcase professional work,
+skills, and experience. The application features a public-facing portfolio view
+and a secure admin dashboard for content management. The system implements 
+robust authentication, privacy controls, and dynamic content management.
+
+
+SYSTEM ARCHITECTURE
+-------------------
+
+1. FRONTEND (React + Vite)
+   - Framework: React 18.2.0
+   - Routing: React Router DOM 6.20.0
+   - Animations: Framer Motion 10.16.0
+   - Icons: Lucide React
+   - HTTP Client: Axios 1.13.2
+   - Build Tool: Vite 5.0.0
+   
+   Key Pages:
+   * Home - Hero section with profile photo, stats, and CTA buttons
+   * About Me - Skills, education, experience, and resume projects
+   * Experiences - Project showcase with social media links
+   * Contact - Contact form with email integration
+   * Login/Register - Authentication pages
+   * Admin Dashboard - Content management interface
+
+2. BACKEND (FastAPI + Python)
+   - Framework: FastAPI
+   - Server: Uvicorn
+   - Authentication: JWT (JSON Web Tokens)
+   - Password Hashing: Bcrypt
+   - OAuth: Google Sign-In integration
+   
+   Databases:
+   * PostgreSQL - User authentication data
+   * MongoDB - Profile data, projects, contact messages
+   
+   API Endpoints:
+   * /auth/* - Authentication (login, register, Google OAuth)
+   * /profile/* - Profile management and resume parsing
+   * /projects/* - CRUD operations for projects
+   * /contact/* - Contact form submissions
+   * /graphql - Dashboard statistics
+
+
+CORE FEATURES
+-------------
+
+1. AUTHENTICATION & AUTHORIZATION
+   - Email/Password registration and login
+   - Google OAuth integration
+   - JWT-based session management
+   - Protected routes for admin access
+   - Secure password hashing with bcrypt
+
+2. PRIVACY & SECURITY
+   - Two-tier access system:
+     * Public View: Shows sample/generic data for visitors
+     * Admin View: Shows actual user data when authenticated
+   
+   - Protected Actions:
+     * CV download requires authentication
+     * Contact details hidden from public
+     * Social media links protected
+     * Email/phone numbers masked for visitors
+
+3. PROFILE MANAGEMENT
+   - Resume upload and automatic parsing (PDF)
+   - Auto-extraction of:
+     * Name, email, phone
+     * Skills and technologies
+     * Education history
+     * Work experience
+     * Projects
+   - Manual profile editing
+   - Profile photo upload (Base64 storage)
+   - Social media links (LinkedIn, GitHub)
+   - Custom statistics (years of experience, projects completed, etc.)
+
+4. PROJECT MANAGEMENT
+   - Full CRUD operations
+   - MongoDB storage with proper ID mapping
+   - Image URLs for project thumbnails
+   - Tags/technologies for categorization
+   - Live demo and GitHub repository links
+   - Pagination support (6 projects per page)
+   - Soft delete (archive) functionality
+   - Bulk project upload via JSON
+
+5. CONTACT SYSTEM
+   - Contact form with validation
+   - Email notifications to portfolio owner
+   - Message storage in MongoDB
+   - Admin dashboard for viewing messages
+   - Message deletion capability
+
+6. RESPONSIVE DESIGN
+   - Mobile-first approach
+   - Tablet and desktop optimized
+   - Smooth animations and transitions
+   - Modern glassmorphism effects
+   - Dark theme with custom color palette
+
+
+TECHNICAL IMPLEMENTATION DETAILS
+---------------------------------
+
+1. STATE MANAGEMENT
+   - React Context API for authentication state
+   - Local state management with useState/useEffect
+   - Toast notifications for user feedback
+   - Loading states for async operations
+
+2. API INTEGRATION
+   - Axios interceptors for automatic token injection
+   - Centralized API service layer
+   - Error handling and user-friendly messages
+   - Automatic retry on 401 (unauthorized)
+
+3. DATA FLOW
+   Public User Flow:
+   1. Visitor lands on homepage
+   2. Sees "Sample User" data (privacy protection)
+   3. Can view sample projects and generic info
+   4. Cannot download CV or access contact details
+   5. Must login to see real data
+   
+   Admin User Flow:
+   1. Login via email/password or Google
+   2. Access admin dashboard
+   3. Upload resume for auto-fill
+   4. Edit profile information
+   5. Add/edit/delete projects
+   6. View contact messages
+   7. Logout returns site to "sample" mode
+
+4. DATABASE SCHEMA
+   
+   PostgreSQL (users table):
+   - id (UUID, primary key)
+   - name (VARCHAR)
+   - email (VARCHAR, unique)
+   - password (VARCHAR, hashed)
+   
+   MongoDB Collections:
+   
+   profiles:
+   - user_id (reference to PostgreSQL user)
+   - name, email, phone, bio
+   - skills (array)
+   - education (array of objects)
+   - experience (array of objects)
+   - projects (array of objects)
+   - linkedin, github, twitter
+   - photoUrl (Base64 data URI)
+   - resumePath (file path)
+   - yearsOfExperience, projectsCompleted, happyClients, awardsWon
+   
+   projects:
+   - _id (ObjectId)
+   - user_id (reference)
+   - title, description
+   - image (URL)
+   - tags (array)
+   - liveUrl, githubUrl
+   - views (integer)
+   - deleted (boolean)
+   
+   contacts:
+   - _id (ObjectId)
+   - name, email, message
+   - createdAt (timestamp)
+
+
+RECENT FIXES & IMPROVEMENTS
+----------------------------
+
+Session Date: December 23, 2025
+
+1. AUTHENTICATION CONFIGURATION
+   Issue: Frontend couldn't connect to backend API
+   Solution:
+   - Created frontend .env file with VITE_API_URL=http://localhost:8000
+   - Updated Google OAuth redirect URI to correct port (5173)
+   - Fixed API base URL configuration in services/api.js
+
+2. PRIVACY IMPLEMENTATION
+   Issue: Personal data visible to public visitors
+   Solution:
+   - Implemented authentication checks in all pages
+   - Created sample data fallbacks for logged-out state
+   - Protected CV download with authentication check
+   - Masked email/phone in footer and contact sections
+   - Added alerts for protected actions when not logged in
+
+3. SOCIAL MEDIA INTEGRATION
+   Issue: Static/hardcoded social links on Experiences page
+   Solution:
+   - Replaced Behance/Pinterest with LinkedIn/Gmail
+   - Dynamic fetching of social links from user profile
+   - Authentication checks before redirecting to social profiles
+   - User-friendly alerts for missing or protected links
+
+4. PROJECT MANAGEMENT FIXES
+   Issue: Projects not displaying despite being in database
+   Solution:
+   - Fixed API response format (wrapped in {projects: [...]} object)
+   - Implemented proper MongoDB ID mapping (_id → id)
+   - Added sorting by creation date (newest first)
+   - Implemented full CRUD operations with proper error handling
+   - Added pagination support
+
+5. UI/UX ENHANCEMENTS
+   - Consistent error messaging
+   - Loading states for all async operations
+   - Toast notifications for user actions
+   - Smooth page transitions
+   - Responsive design improvements
+
+
+DEPLOYMENT CONSIDERATIONS
+--------------------------
+
+1. ENVIRONMENT VARIABLES
+   Backend (.env):
+   - GOOGLE_CLIENT_ID
+   - GOOGLE_CLIENT_SECRET
+   - GOOGLE_REDIRECT_URI
+   - DATABASE_URL (PostgreSQL)
+   - MONGO_URL
+   - PORTFOLIO_OWNER_EMAIL
+   - SMTP_EMAIL
+   - SMTP_PASSWORD
+   
+   Frontend (.env):
+   - VITE_API_URL
+
+2. DATABASE SETUP
+   - PostgreSQL database named "portfolio"
+   - MongoDB database named "portfolio"
+   - Collections auto-created on first use
+   - Indexes recommended for performance
+
+3. PRODUCTION CHECKLIST
+   - [ ] Update CORS origins for production domain
+   - [ ] Set secure environment variables
+   - [ ] Enable HTTPS
+   - [ ] Configure production database connections
+   - [ ] Update Google OAuth redirect URIs
+   - [ ] Set up email service (SMTP)
+   - [ ] Optimize images and assets
+   - [ ] Enable rate limiting
+   - [ ] Set up monitoring and logging
+   - [ ] Configure CDN for static assets
+
+
+FUTURE ENHANCEMENTS
+-------------------
+
+1. FEATURES
+   - Blog section with markdown support
+   - Testimonials/recommendations
+   - Project filtering and search
+   - Analytics dashboard
+   - Multi-language support
+   - Dark/light theme toggle
+   - Resume builder/generator
+   - Portfolio templates
+
+2. TECHNICAL IMPROVEMENTS
+   - Redis caching for frequently accessed data
+   - Image optimization and CDN integration
+   - Progressive Web App (PWA) support
+   - Server-side rendering (SSR)
+   - Automated testing (unit, integration, e2e)
+   - CI/CD pipeline
+   - Docker containerization
+   - Kubernetes orchestration
+
+
+KNOWN LIMITATIONS
+-----------------
+1. Resume parsing only supports PDF format
+2. Photo upload limited to Base64 (consider cloud storage for production)
+3. No real-time notifications
+4. Limited analytics capabilities
+5. Single user system (not multi-tenant)
+
+
+MAINTENANCE NOTES
+-----------------
+- Backend server runs on port 8000
+- Frontend dev server runs on port 5173
+- MongoDB runs on default port 27017
+- PostgreSQL runs on default port 5432
+- Restart backend after .env changes
+- Frontend uses hot module replacement (no restart needed)
+
+
+CONTACT & SUPPORT
+-----------------
+Developer: ANVESH BAJJURI
+Email: anveshbajjuri07@gmail.com
+GitHub: [Your GitHub Profile]
+LinkedIn: [Your LinkedIn Profile]
+
+
+================================================================================
+                            END OF REPORT
+================================================================================

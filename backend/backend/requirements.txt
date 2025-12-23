@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pymongo
+python-jose
+passlib[bcrypt]
+bcrypt==3.2.2
+python-dotenv
+strawberry-graphql
+requests
+pypdf
+python-multipart
+fastapi-mail
+aiofiles

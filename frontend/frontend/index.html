@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="./">
+    
+    <title>Denvor - Portfolio</title>
+    <meta name="title" content="Denvor - Portfolio" />
+    <meta name="description" content="Freelance Fulltime Photoshop, Web Mobile UI/UX Designer - Professional Portfolio" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://idealane.com" />
+    <meta property="og:title" content="Denvor - Portfolio" />
+    <meta property="og:description" content="Freelance Fulltime Photoshop, Web Mobile UI/UX Designer - Professional Portfolio" />
+    <meta property="og:image" content="https://idealane.com/idealane_share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://idealane.com" />
+    <meta name="twitter:title" content="Denvor - Portfolio" />
+    <meta name="twitter:description" content="Freelance Fulltime Photoshop, Web Mobile UI/UX Designer - Professional Portfolio" />
+    <meta name="twitter:image" content="https://idealane.com/idealane_share.png" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+      :root {
+        --primary: 199 89% 48%;
+        --primary-hover: 199 89% 40%;
+        --primary-light: 199 89% 90%;
+        --success: 142 76% 36%;
+        --danger: 0 84% 60%;
+        --warning: 38 92% 50%;
+        --background: 220 20% 10%;
+        --surface: 220 18% 14%;
+        --surface-hover: 220 16% 18%;
+        --foreground: 0 0% 98%;
+        --muted: 220 10% 50%;
+        --border: 220 15% 20%;
+        --radius: 0.75rem;
+        --neon-blue: 199 100% 50%;
+        --neon-glow: 0 0 20px hsl(199 100% 50% / 0.5);
+      }
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+        min-height: 100vh;
+      }
+      
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      
+      ::-webkit-scrollbar-track {
+        background: hsl(var(--surface));
+      }
+      
+      ::-webkit-scrollbar-thumb {
+        background: hsl(var(--primary));
+        border-radius: 4px;
+      }
+    </style>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'hsl(var(--primary))',
+              'primary-hover': 'hsl(var(--primary-hover))',
+              'primary-light': 'hsl(var(--primary-light))',
+              success: 'hsl(var(--success))',
+              danger: 'hsl(var(--danger))',
+              warning: 'hsl(var(--warning))',
+              background: 'hsl(var(--background))',
+              surface: 'hsl(var(--surface))',
+              'surface-hover': 'hsl(var(--surface-hover))',
+              foreground: 'hsl(var(--foreground))',
+              muted: 'hsl(var(--muted))',
+              border: 'hsl(var(--border))',
+              neon: 'hsl(var(--neon-blue))'
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Poppins', 'sans-serif']
+            },
+            borderRadius: {
+              DEFAULT: 'var(--radius)'
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite',
+              'glow': 'glow 2s ease-in-out infinite alternate',
+              'typing': 'typing 3.5s steps(40, end), blink-caret .75s step-end infinite',
+              'slide-up': 'slideUp 0.5s ease-out',
+              'fade-in': 'fadeIn 0.5s ease-out'
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' }
+              },
+              glow: {
+                'from': { boxShadow: '0 0 20px hsl(199 100% 50% / 0.3)' },
+                'to': { boxShadow: '0 0 30px hsl(199 100% 50% / 0.6)' }
+              },
+              typing: {
+                'from': { width: '0' },
+                'to': { width: '100%' }
+              },
+              'blink-caret': {
+                'from, to': { borderColor: 'transparent' },
+                '50%': { borderColor: 'hsl(var(--primary))' }
+              },
+              slideUp: {
+                'from': { opacity: '0', transform: 'translateY(20px)' },
+                'to': { opacity: '1', transform: 'translateY(0)' }
+              },
+              fadeIn: {
+                'from': { opacity: '0' },
+                'to': { opacity: '1' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

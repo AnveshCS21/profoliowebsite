@@ -1,0 +1,53 @@
+PORTFOLIO WEBSITE DEVELOPMENT SUMMARY
+=======================================
+Date: 2025-12-23
+Task: Fix Authentication, Privacy, and Project Management Issues
+
+1. ACCESS & AUTHENTICATION FIXES
+--------------------------------
+- Fixed Login/Signup Page Issues:
+  * Created a `.env` file in the frontend to correctly point to the backend API (`http://localhost:8000`).
+  * Updated the Google OAuth Redirect URI in the backend configuration to match the correct Vite port (5173).
+  * This resolved the issue where the frontend was not communicating with the backend server.
+
+2. PRIVACY & SAMPLE DATA (LOGGED OUT STATE)
+-------------------------------------------
+- Objective: Ensure personal user data is NOT visible to public visitors.
+- Implementation:
+  * Home Page: Now displays "Sample User" and dummy stats when logged out.
+  * Navbar: Shows "Portfolio" as the brand name instead of the owner's name when logged out.
+  * About Page: Displays generic sample skills and experience for visitors.
+  * Projects Page: Shows a static list of "Sample Projects" instead of trying to fetch database projects.
+  * Contact Page: Hides personal email/phone and shows placeholders (e.g., "your-email@gmail.com").
+  * Footer: Displays generic info (Location: Remote, Email: sample@...) when logged out.
+
+3. SECURITY & INTERACTION
+-------------------------
+- Protected Sensitive Actions:
+  * Download CV: Clicking "Download CV" while logged out now shows an alert ("Demo Portfolio") instead of downloading the file.
+  * Gmail Button: Clicking "Gmail" on the Home page while logged out prompts an alert instead of opening the mail client.
+  * Social Links: Experiences page buttons (LinkedIn, GitHub) now check for login before redirecting.
+
+4. UI UPDATES - EXPERIENCES PAGE
+--------------------------------
+- Customization:
+  * Removed static "Behance" and "Pinterest" buttons.
+  * Added dynamic "LinkedIn" and "Gmail" buttons that use the logged-in user's profile data.
+  * Added a "GitHub" button consistent with the new design.
+
+5. BACKEND & DATABASE (MONGODB)
+-------------------------------
+- Fixed "Empty Projects" Issue:
+  * The frontend was receiving data in the wrong format. Updated the backend API to return the exact structure the frontend expects (`{ projects: [...], totalProjects: N }`).
+- Ordering:
+  * Added sorting logic to ensure the newest projects always appear first.
+- Full Database Integration:
+  * Rewrote the Projects API (`routes/projects.py`) to fully utilize MongoDB.
+  * Implemented Create, Read, Update, and Delete (CRUD) operations.
+  * Fixed ID mapping issues (converting MongoDB's `_id` to `id`) so the "Edit" and "Delete" buttons in the dashboard work correctly.
+
+STATUS
+------
+- The application now fully respects "Private Mode" (Logged Out) vs "Admin Mode" (Logged In).
+- Projects added in the Dashboard are correctly stored in the local MongoDB database and displayed in order.
+- Authentication flows (Login, Register, Google) are configured correctly.
